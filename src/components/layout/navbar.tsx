@@ -4,25 +4,12 @@ import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion
 import { ChevronDown, Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Logo } from "@/components/layout/logo";
 import { MagneticButton } from "@/components/motion/magnetic-button";
 import { buttonVariants } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ctaLink, navItems, type NavLink } from "@/data/site";
 import { cn } from "@/lib/utils";
 
@@ -63,6 +50,11 @@ export function Navbar() {
     setHidden(y > prev && y > 160 && !menuOpen);
   });
 
+  // close the mobile menu after any navigation
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
   return (
     <motion.header
       className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5"
@@ -86,7 +78,7 @@ export function Navbar() {
                   <DropdownMenuTrigger className={cn(linkClass(active), "group inline-flex items-center gap-1")}>
                     {active && <ActivePill />}
                     {item.label}
-                    <ChevronDown className="size-3.5 transition-transform group-data-[state=open]:rotate-180" />
+                    <ChevronDown className="size-3.5 transition-transform group-data-[popup-open]:rotate-180" />
                   </DropdownMenuTrigger>
                   <DropdownMenuContent
                     align="end"
@@ -96,10 +88,10 @@ export function Navbar() {
                     {item.children.map((c) => (
                       <DropdownMenuItem
                         key={c.href}
-                        asChild
-                        className="cursor-pointer rounded-xl px-3 py-2 text-sm focus:bg-white/10"
+                        render={<Link href={c.href} />}
+                        className="cursor-pointer rounded-xl px-3 py-2 text-sm focus:bg-white/10 data-[highlighted]:bg-white/10"
                       >
-                        <Link href={c.href}>{c.label}</Link>
+                        {c.label}
                       </DropdownMenuItem>
                     ))}
                   </DropdownMenuContent>
@@ -108,12 +100,7 @@ export function Navbar() {
             }
             const active = isActive(pathname, item.href);
             return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={linkClass(active)}
-              >
+              <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={linkClass(active)}>
                 {active && <ActivePill />}
                 {item.label}
               </Link>
@@ -137,19 +124,11 @@ export function Navbar() {
             >
               <Menu className="size-5" />
             </SheetTrigger>
-            <SheetContent
-              side="right"
-              className="w-[88%] max-w-sm gap-0 border-l border-border bg-background/95 p-0 backdrop-blur-2xl"
-            >
+            <SheetContent side="right" className="w-[88%] max-w-sm gap-0 border-l border-border bg-background/95 p-0 backdrop-blur-2xl">
               <SheetHeader className="border-b border-border p-5">
-                <SheetTitle asChild>
-                  <div>
-                    <SheetClose asChild>
-                      <Logo />
-                    </SheetClose>
-                  </div>
-                </SheetTitle>
+                <SheetTitle className="sr-only">Menu</SheetTitle>
                 <SheetDescription className="sr-only">Site navigation</SheetDescription>
+                <Logo />
               </SheetHeader>
 
               <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-3 py-4">
@@ -163,25 +142,16 @@ export function Navbar() {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.08 + i * 0.05, duration: 0.4, ease: EASE }}
                       >
-                        <SheetClose asChild>
-                          <Link
-                            href={l.href}
-                            aria-current={active ? "page" : undefined}
-                            className="flex items-baseline gap-3 rounded-2xl px-3 py-3 transition-colors hover:bg-white/5"
-                          >
-                            <span className="font-mono text-xs text-muted-foreground">
-                              {String(i + 1).padStart(2, "0")}
-                            </span>
-                            <span
-                              className={cn(
-                                "font-heading text-2xl font-semibold",
-                                active ? "gradient-text" : "text-foreground",
-                              )}
-                            >
-                              {l.label}
-                            </span>
-                          </Link>
-                        </SheetClose>
+                        <Link
+                          href={l.href}
+                          aria-current={active ? "page" : undefined}
+                          className="flex items-baseline gap-3 rounded-2xl px-3 py-3 transition-colors hover:bg-white/5"
+                        >
+                          <span className="font-mono text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                          <span className={cn("font-heading text-2xl font-semibold", active ? "gradient-text" : "text-foreground")}>
+                            {l.label}
+                          </span>
+                        </Link>
                       </motion.li>
                     );
                   })}
@@ -189,14 +159,9 @@ export function Navbar() {
               </nav>
 
               <div className="border-t border-border p-5">
-                <SheetClose asChild>
-                  <Link
-                    href={ctaLink.href}
-                    className={cn(buttonVariants({ variant: "gradient", size: "lg" }), "w-full")}
-                  >
-                    {ctaLink.label}
-                  </Link>
-                </SheetClose>
+                <Link href={ctaLink.href} className={cn(buttonVariants({ variant: "gradient", size: "lg" }), "w-full")}>
+                  {ctaLink.label}
+                </Link>
               </div>
             </SheetContent>
           </Sheet>

@@ -12,7 +12,7 @@ import { Reveal, RevealItem, RevealStagger } from "@/components/motion/reveal";
 import { CourseCard } from "@/components/sections/courses/course-card";
 import { buttonVariants } from "@/components/ui/button";
 import { courses, getCourse, type CourseLevel } from "@/data/courses";
-
+import { JsonLd, courseJsonLd } from "@/components/seo/json-ld"
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
@@ -72,6 +72,7 @@ export default async function CoursePage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={courseJsonLd(course)} />
       <PageHero
         align="left"
         eyebrow={course.category}

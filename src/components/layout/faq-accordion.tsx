@@ -14,12 +14,12 @@ type FaqAccordionProps = {
 
 export function FaqAccordion({ items, numbered = false, defaultOpen, className }: FaqAccordionProps) {
   return (
-    <Accordion type="single" collapsible defaultValue={defaultOpen} className={cn("w-full space-y-3", className)}>
+    <Accordion defaultValue={defaultOpen ? [defaultOpen] : []} className={cn("w-full gap-3", className)}>
       {items.map((item, i) => (
         <AccordionItem
           key={item.question}
           value={`item-${i}`}
-          className="glass rounded-2xl border px-5 transition-colors last:border-b data-[state=open]:border-brand-cyan/40"
+          className="glass rounded-2xl border px-5 transition-colors last:border-b data-[open]:border-brand-cyan/40 has-[[data-panel-open]]:border-brand-cyan/40"
         >
           <AccordionTrigger className="py-5 text-left font-heading text-base font-semibold hover:no-underline">
             <span className="flex items-baseline gap-3">
@@ -27,9 +27,7 @@ export function FaqAccordion({ items, numbered = false, defaultOpen, className }
               {item.question}
             </span>
           </AccordionTrigger>
-          <AccordionContent className="pb-5 text-sm leading-relaxed text-muted-foreground">
-            {item.answer}
-          </AccordionContent>
+          <AccordionContent className="pb-5 text-sm leading-relaxed text-muted-foreground">{item.answer}</AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>

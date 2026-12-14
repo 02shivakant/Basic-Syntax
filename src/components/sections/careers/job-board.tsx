@@ -18,16 +18,17 @@ const ALL = "all";
 type FilterSelectProps = { label: string; plural: string; value: string; onChange: (v: string) => void; options: readonly string[] };
 
 function FilterSelect({ label, plural, value, onChange, options }: FilterSelectProps) {
+  const items = [{ value: ALL, label: `All ${plural}` }, ...options.map((o) => ({ value: o, label: o }))];
+
   return (
-    <Select value={value} onValueChange={onChange}>
+    <Select items={items} value={value} onValueChange={(v) => onChange(v ?? ALL)}>
       <SelectTrigger aria-label={label} className="h-12 w-full rounded-full border-border bg-white/[0.04] px-4 data-[size=default]:h-12">
         <SelectValue />
       </SelectTrigger>
       <SelectContent className="rounded-2xl border-border bg-popover/95 backdrop-blur-xl">
-        <SelectItem value={ALL}>All {plural}</SelectItem>
-        {options.map((o) => (
-          <SelectItem key={o} value={o}>
-            {o}
+        {items.map((i) => (
+          <SelectItem key={i.value} value={i.value}>
+            {i.label}
           </SelectItem>
         ))}
       </SelectContent>

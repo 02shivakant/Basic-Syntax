@@ -1,7 +1,38 @@
 @import "tailwindcss";
-@import "tw-animate-css";
+/* @import "tw-animate-css"; */
 
 @custom-variant dark (&:is(.dark *));
+
+@keyframes enter {
+  from {
+    opacity: var(--tw-enter-opacity, 1);
+    transform: translate3d(var(--tw-enter-x, 0), var(--tw-enter-y, 0), 0) scale(var(--tw-enter-scale, 1));
+  }
+}
+@keyframes exit {
+  to {
+    opacity: var(--tw-exit-opacity, 1);
+    transform: translate3d(var(--tw-exit-x, 0), var(--tw-exit-y, 0), 0) scale(var(--tw-exit-scale, 1));
+  }
+}
+@utility animate-in { animation: enter var(--tw-duration, 150ms) ease backwards; }
+@utility animate-out { animation: exit var(--tw-duration, 150ms) ease forwards; }
+@utility fade-in-0 { --tw-enter-opacity: 0; }
+@utility fade-out-0 { --tw-exit-opacity: 0; }
+@utility zoom-in-95 { --tw-enter-scale: 0.95; }
+@utility zoom-out-95 { --tw-exit-scale: 0.95; }
+@utility slide-in-from-top-2 { --tw-enter-y: -0.5rem; }
+@utility slide-in-from-bottom-2 { --tw-enter-y: 0.5rem; }
+@utility slide-in-from-left-2 { --tw-enter-x: -0.5rem; }
+@utility slide-in-from-right-2 { --tw-enter-x: 0.5rem; }
+@utility slide-in-from-top { --tw-enter-y: -100%; }
+@utility slide-in-from-bottom { --tw-enter-y: 100%; }
+@utility slide-in-from-left { --tw-enter-x: -100%; }
+@utility slide-in-from-right { --tw-enter-x: 100%; }
+@utility slide-out-to-top { --tw-exit-y: -100%; }
+@utility slide-out-to-bottom { --tw-exit-y: 100%; }
+@utility slide-out-to-left { --tw-exit-x: -100%; }
+@utility slide-out-to-right { --tw-exit-x: 100%; }
 
 /* ───────── Midnight Ink tokens ───────── */
 :root {

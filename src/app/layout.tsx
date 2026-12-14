@@ -9,6 +9,7 @@ import { CursorGlow } from "@/components/motion/cursor-glow";
 import { Preloader } from "@/components/motion/preloader";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
+import { JsonLd, organizationJsonLd } from "@/components/seo/json-ld";
 import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
 import "./globals.css";
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
   title: { default: defaultTitle, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
+  category: "education",
   keywords: [
     "college training",
     "placement training",
@@ -33,8 +35,10 @@ export const metadata: Metadata = {
     "mock interviews",
     site.name,
   ],
+  robots: { index: true, follow: true },
   openGraph: {
     type: "website",
+    url: "/",
     siteName: site.name,
     title: defaultTitle,
     description: site.description,
@@ -73,6 +77,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <FloatingActions />
         </SmoothScroll>
 
+        <JsonLd data={organizationJsonLd()} />
         <Toaster
           theme="dark"
           position="top-center"
