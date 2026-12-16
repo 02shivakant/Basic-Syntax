@@ -4,10 +4,10 @@ import { RevealItem, RevealStagger } from "@/components/motion/reveal";
 
 // Placeholders: replace names, roles and links.
 const team = [
-  { name: "[Founder Name]", role: "Founder & CEO", linkedin: "https://linkedin.com/in/[handle]", email: "[email]" },
-  { name: "[Name]", role: "Head of Training", linkedin: "https://linkedin.com/in/[handle]", email: "[email]" },
-  { name: "[Name]", role: "Head of Placements", linkedin: "https://linkedin.com/in/[handle]", email: "[email]" },
-  { name: "[Name]", role: "Head of Campus Relations", linkedin: "https://linkedin.com/in/[handle]", email: "[email]" },
+  { name: "Shivakant Pandey", role: "Founder & CEO", linkedin: "https://linkedin.com/in/[handle]", email: "[email]" , image:"/Profile-pic.jpg"},
+  { name: "Abhinav Gupta", role: "Head of Training", linkedin: "https://linkedin.com/in/[handle]", email: "[email]"  , image:"/ABHI.jpeg" },
+  { name: "Mayank Acharya", role: "Head of Placements", linkedin: "https://linkedin.com/in/[handle]", email: "[email]" , image:"/Profile-pic.jpg"},
+  { name: "Anisha", role: "Head of Campus Relations", linkedin: "https://linkedin.com/in/[handle]", email: "[email]" , image:"/Profile-pic.jpg"},
 ];
 
 const iconBtn =
@@ -35,7 +35,11 @@ export function Team() {
                   className="absolute inset-0 opacity-25 transition-opacity duration-500 group-hover:opacity-45"
                   style={{ background: "var(--gradient)" }}
                 />
-                <span className="relative font-heading text-6xl font-bold text-foreground/90">{m.name.replace(/[[\]]/g, "")[0]}</span>
+                <img
+                    src={m.image}
+                    alt={m.name}
+                    className="absolute inset-0 h-full w-full object-cover object-center"
+                  />
                 <div className="absolute inset-x-0 bottom-0 flex translate-y-full justify-center gap-2 p-4 transition-transform duration-300 group-focus-within:translate-y-0 group-hover:translate-y-0">
                   <a href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} on LinkedIn`} className={iconBtn}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
